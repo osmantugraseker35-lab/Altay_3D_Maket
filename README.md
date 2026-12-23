@@ -36,8 +36,8 @@ arkada ızgara görünümlü slatlar, etek altı basamakları, ön ve arka paça
 panjurlu egzoz ağzı.
 
 **Gövde:** motor güvertesi ızgaraları ve çerçeveleri, yakıt kapakları, sürücü kapağı (menteşe, tutamak,
-periskoplar), far grubu ve korumaları, ön siper, çekme kulakları ve halatlar, mapalar, ek çizgileri ve
-cıvata sıraları, arkada dışa taşan kafes sepeti.
+periskoplar), ızgara panelleri arasında kule altına gelen iki ince çıta, far grubu ve korumaları, ön siper, çekme kulakları ve halatlar, mapalar, ek çizgileri ve
+cıvata sıraları, arkada dışa taşan kafes sepeti ve iki ucunda 45° konsol.
 
 **Kule:** ok ucu biçiminde eğik ön zırh, cıvatalı yan ve ön modüller, radar panelleri, tavan kapak çizgileri,
 komutan/doldurucu kapakları ve periskopları, komutan periskobu ve nişancı nişangahı (siperlikli camlar),
@@ -71,7 +71,7 @@ Model 7 parçadır. Hepsi destek olmadan, tablaya bastığı yüzde basılır; S
 
 | Parça | Dosya | Baskı yönü | Destek |
 |---|---|---|---|
-| 1 | `1_govde.stl` | karnı üstünde düz (arka kafesin dik çubukları da tablaya iner) | yok |
+| 1 | `1_govde.stl` | karnı üstünde düz (arka sepetin iki konsolu da tablaya iner) | yok |
 | 2 | `2_yuruyen_aksam_sol.stl` | gizli iç levhası (gövdeye bakan yüz) tablada yatık | yok |
 | 3 | `3_yuruyen_aksam_sag.stl` | aynı, sağ taraf | yok |
 | 4 | `4_yan_etek_sol.stl` | etek dış yüzü tablada, çamurluk rafı dik duvar gibi yukarı çıkar | yok |
@@ -80,6 +80,7 @@ Model 7 parçadır. Hepsi destek olmadan, tablaya bastığı yüzde basılır; S
 | 7 | `7_top.stl` | arka düz yüzü (Ø5,8 mm) üstünde dik, namlu ağzı yukarı | yok |
 
 - 0,4 mm nozul, 0,12 mm katman önerilir. Anten çubukları incedir (uçta Ø≈0,83 mm, tabanda Ø≈1,1 mm); dikkatli sökün.
+- Gövdenin arkasındaki iki konsol tablada küçücük bir ayakla başlar; ilk katmanda kopmamaları için kenar (brim) kullanabilirsiniz.
 - Top (7) 6 cm boyunda ve tabla teması 21 mm²: kenar (brim) kullanın.
 - Kuledeki (6) D pim yatay, 3,6 mm'lik bir çıkıntıdır; alt yüzü hafif sarkarsa maket bıçağıyla düzeltin.
 - Her parçanın gizli bir yüzünde 0,3 mm girintili yazı vardır: `GOVDE` (karnın altı), `KULE` (kule tabanı), `SOL`/`SAG` (yürüyen aksamda gövdeye bakan yüzde avare tekerin içi, yan etekte rafın iç kenarı).

@@ -141,7 +141,7 @@ if all(os.path.exists(f) for f in (_sp, _so, os.path.join(STL_DIR, "8_stand.stl"
     SH = SO["H"] - SP["depth"]
     stand.location = (SP["xc"], 0, -SH)
     zemin.location.z = -SH - 0.01
-    shot("render_stand.png", (C[0] + 130, -190, 85), (C[0], 0, 8), lens=55, res=(1600, 1000))
+    shot("render_stand.png", (234, -233.5, 101.1), (75, -1.1, 6.9), lens=55, res=(1600, 1000))  # namlu, anten ve OTS kadrajda
     shot("render_stand_on.png", (C[0], -330, 10), (C[0], 0, 6), lens=50, res=(1600, 700))
     zemin.location.z = -0.01
     stand.location.z = -SH

@@ -268,8 +268,11 @@ hull_det = Manifold()
 hcuts = Manifold()
 # kule yatagi bileziği (kule bunun ustunde doner)
 TUR_X = 3.50
-RING_TOP = 1.56
+RING_TOP = 1.573                  # kule tabani 1.575: monte goruntude arada isik kalmasin
 hull_det += cyl([TUR_X, 0, DECK - 0.02], [TUR_X, 0, RING_TOP], 1.05, 1.05, 72)
+# izgara arasinda iki ince cita: yandan bakinca kule altindan arka plan gorunmesin (tepesi yatakla ayni, kule rahat doner)
+for sy in (1, -1):
+    hull_det += box([0.72, sy * 0.04, deckz(5.70) - 0.02], [5.70, sy * 0.078, RING_TOP])
 # pim: kule bunun uzerine takilir (O4 mm, 3 mm)
 PIN_R, PIN_H = 2.0 * MM, 3.0 * MM
 hull_det += cyl([TUR_X, 0, RING_TOP - 0.01], [TUR_X, 0, RING_TOP + PIN_H], PIN_R, PIN_R, 32)
@@ -397,11 +400,16 @@ for z in (1.19, 1.39, BK_Z2 - 0.14):
 bk_side = bk_q - bk_win
 basket += cs_prism_xz(bk_side, BK_Y - BK_W, BK_Y) + cs_prism_xz(bk_side, -BK_Y, -BK_Y + BK_W)
 cage_all = basket
-# kafes: |y| < 1.63 govdede kalir (dik cubuklar baski tablasina iner), dis yan cerceveler etek parcasina gider
+# kafes: |y| < 1.63 govdede kalir, dis yan cerceveler etek parcasina gider
 cage_in = cage_all ^ box([-1, -1.63, -1], [1, 1.63, 4])
 cage_out = cage_all ^ box([-1, 1.65, -1], [1, 3, 4])
-for y in [BK_YS[i] for i in (2, 3, 4, 6, 8, 10, 12, 13, 14)] + BK_UC:
-    cage_in += box([0.03, y - BK_W / 2, HZ0], [0.08, y + BK_W / 2, 0.97])
+for sy in (1, -1):                  # govde yanindan disarida kalan sepet ucu icin 45 derece konsol (tabladan baslar)
+    konsol = [(1.02, HZ0), (1.10, HZ0), (1.10 + BK_Z0 - HZ0, BK_Z0), (1.63, 0.985), (1.02, 0.985)]
+    cage_in += prism_yz([(sy * y, z) for y, z in konsol], 0.03, 0.08)
+uc = Manifold()                      # yan uclarda cubuk altlari konsola girsin, havada baslamasin
+for y in [y for y in BK_YS + BK_UC if 1.1 < abs(y) < 1.63]:
+    uc += box([y - BK_W / 2, -0.06, 0], [y + BK_W / 2, 0.0, BK_T])
+uc = uc.transform(np.column_stack([[0, 1, 0], bk_v, bk_n, [0, 0, BK_Z0]]).tolist())
 
 # pimler ve delikler: govdede yuruyen aksam pimleri (disari) ve etek delikleri (ice)
 SKP_X, SKP_Z = (1.5, 5.0), 1.33       # delik ustunde izgara olugu altinda >= 0.8 mm et
@@ -410,7 +418,7 @@ for x, r, _ in GEAR_PINS:
     hull_pins += ycyl(x, ROLL_Z, Y_IN - 0.01, Y_IN + SP_H, r, 32)
 for x in SKP_X:
     hull_holes += ycyl(x, SKP_Z, Y_IN + 0.01, Y_IN - SH_D, SH_R, 32)
-govde_p = green_hull + cage_in + both(hull_pins) - both(hull_holes)
+govde_p = green_hull + cage_in + uc + both(hull_pins) - both(hull_holes)
 
 # yuruyen aksam (+Y): levha, rulolar, tekerlek jantlari, dislli, avare; pim delikleri
 gear_g = (plate + rollers + rims + sprocket + idler) - gear_holes

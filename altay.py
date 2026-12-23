@@ -211,15 +211,17 @@ for x in WHEELS:                   # suspansiyon kollari (tekerlegin arkasinda, 
 # pim/delik olculeri (Ø2.0 pim, Ø2.2 delik, delik 0.4 mm derin)
 SP_R, SP_H = 1.0 * MM, 3.0 * MM
 SH_R, SH_D = 1.1 * MM, 3.4 * MM
-# yuruyen aksamda yalniz arka ve on rulo: (x, pim r, delik r). Iki esit pim parcanin ters yone
-# cevrilip diger tarafa takilmasini engellemez, bu yuzden arka pim ince (O1.6, delik O1.8)
-GEAR_PINS = ((ROLL_X[0], 0.8 * MM, 0.9 * MM), (ROLL_X[2], SP_R, SH_R))
+# yuruyen aksamda yalniz arka ve on rulo: (x, z, pim r, delik r). Arka pim ince (O1.6/1.8) ve 1.5 mm
+# yukarida, on pim kalin (O2.4/2.6): aksam bas asagi, ters ya da karsi tarafa takilamaz
+GEAR_PINS = ((ROLL_X[0], ROLL_Z + 1.5 * MM, 0.8 * MM, 0.9 * MM), (ROLL_X[2], ROLL_Z, 1.2 * MM, 1.3 * MM))
 rollers = Manifold()
 for x in ROLL_X:
     rollers += ycyl(x, ROLL_Z, Y_IN, Y_IN + SH_D + 1.0 * MM, RR, 32)
 gear_holes = Manifold()
-for x, _, r in GEAR_PINS:
-    gear_holes += ycyl(x, ROLL_Z, Y_IN - 0.01, Y_IN + SH_D, r, 32)
+for x, z, _, r in GEAR_PINS:
+    ya, yb = Y_IN, Y_IN + SH_D + 1.0 * MM
+    rollers += hull(ycyl(x, ROLL_Z, ya, yb, RR, 32), ycyl(x, z, ya, yb, r + 0.7 * MM, 32))   # kaydirilan delige cidar
+    gear_holes += ycyl(x, z, Y_IN - 0.01, Y_IN + SH_D, r, 32)
 
 # ------------------------------------------------------------ GOVDE
 DECK = 1.50
@@ -414,8 +416,8 @@ uc = uc.transform(np.column_stack([[0, 1, 0], bk_v, bk_n, [0, 0, BK_Z0]]).tolist
 # pimler ve delikler: govdede yuruyen aksam pimleri (disari) ve etek delikleri (ice)
 SKP_X, SKP_Z = (1.5, 5.0), 1.33       # delik ustunde izgara olugu altinda >= 0.8 mm et
 hull_pins, hull_holes = Manifold(), Manifold()
-for x, r, _ in GEAR_PINS:
-    hull_pins += ycyl(x, ROLL_Z, Y_IN - 0.01, Y_IN + SP_H, r, 32)
+for x, z, r, _ in GEAR_PINS:
+    hull_pins += ycyl(x, z, Y_IN - 0.01, Y_IN + SP_H, r, 32)
 for x in SKP_X:
     hull_holes += ycyl(x, SKP_Z, Y_IN + 0.01, Y_IN - SH_D, SH_R, 32)
 govde_p = green_hull + cage_in + uc + both(hull_pins) - both(hull_holes)
@@ -588,14 +590,15 @@ gun += xcyl(8.75, 8.80, 0, GZ, 0.162, 0.162) + xcyl(9.80, 9.85, 0, GZ, 0.15, 0.1
 gun += xcyl(9.80, 10.30, 0, GZ, 0.085, 0.085, 32)                                 # cipak namlu
 gun += hull(box([9.95, -0.11, GZ - 0.06], [10.10, 0.11, GZ + 0.11]), box([9.95, -0.05, GZ - 0.12], [10.10, 0.05, GZ - 0.06]))  # MRS kutusu
 glass_gun = box([10.10, -0.07, GZ - 0.01], [10.13, 0.07, GZ + 0.08])
-# kalkandaki D pim (Ø2.4, duz yuzu altta, 3.6 mm) namlu arkasindaki D yuvaya (Ø2.8, 4.0 mm) tek yonde girer
+# kalkandaki yamuk pim (alt 2.8, ust 0.8, boy 1.4 mm, 3.6 mm cikar) namlu arkasindaki yuvaya (0.2 bosluk,
+# 4.0 mm) yalniz genis yuzu alttayken girer
 MANT_X = 5.97
-def d_prism(r, flat, x0, x1, n=32):
-    """GZ ekseninde D kesit (duz yuz altta) x0..x1 arasi."""
-    c = CrossSection.circle(r, n) ^ CrossSection.square([2 * r, r + flat]).translate([-r, -flat])
-    return c.translate([0.0, GZ]).extrude(x1 - x0).transform([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0]])
-parts.append(d_prism(1.2 * MM, 0.8 * MM, MANT_X - 0.01, MANT_X + 3.6 * MM))
-gun -= d_prism(1.4 * MM, 1.0 * MM, MANT_X - 0.01, MANT_X + 4.0 * MM)
+YAMUK = CrossSection([[[-1.4 * MM, -0.7 * MM], [1.4 * MM, -0.7 * MM], [0.4 * MM, 0.7 * MM], [-0.4 * MM, 0.7 * MM]]])
+def yamuk_prizma(kesit, x0, x1):
+    """GZ ekseninde x0..x1 arasi prizma."""
+    return kesit.translate([0.0, GZ]).extrude(x1 - x0).transform([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0]])
+parts.append(yamuk_prizma(YAMUK, MANT_X - 0.01, MANT_X + 3.6 * MM))
+gun -= yamuk_prizma(YAMUK.offset(0.2 * MM, JoinType.Miter, 4.0), MANT_X - 0.01, MANT_X + 4.0 * MM)
 gun -= xcyl(10.10, 10.31, 0, GZ, 0.05, 0.05, 24)
 
 for x, r in ((6.45, 0.139), (8.15, 0.133), (9.30, 0.126)):      # kilif bantlari (alt yuzu 45 derece)

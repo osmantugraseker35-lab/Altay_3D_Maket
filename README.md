@@ -82,21 +82,21 @@ Model 7 parçadır. Hepsi destek olmadan, tablaya bastığı yüzde basılır; S
 - 0,4 mm nozul, 0,12 mm katman önerilir. Anten çubukları incedir (uçta Ø≈0,83 mm, tabanda Ø≈1,1 mm); dikkatli sökün.
 - Gövdenin arkasındaki iki konsol tablada küçücük bir ayakla başlar; ilk katmanda kopmamaları için kenar (brim) kullanabilirsiniz.
 - Top (7) 6 cm boyunda ve tabla teması 21 mm²: kenar (brim) kullanın.
-- Kuledeki (6) D pim yatay, 3,6 mm'lik bir çıkıntıdır; alt yüzü hafif sarkarsa maket bıçağıyla düzeltin.
+- Kuledeki (6) yamuk kesitli pim yatay, 3,6 mm'lik bir çıkıntıdır; alt yüzü hafif sarkarsa maket bıçağıyla düzeltin.
 - Her parçanın gizli bir yüzünde 0,3 mm girintili yazı vardır: `GOVDE` (karnın altı), `KULE` (kule tabanı), `SOL`/`SAG` (yürüyen aksamda gövdeye bakan yüzde avare tekerin içi, yan etekte rafın iç kenarı).
-- Pimler Ø2,0 mm, delikler Ø2,2 mm (0,1 mm boşluk); yalnız yürüyen aksamın arka pimi Ø1,6 mm, deliği Ø1,8 mm, delik pimden 0,4 mm derindir. Yapıştırıcıyı pimlere sürün.
+- Pimler Ø2,0 mm, delikler Ø2,2 mm (0,1 mm boşluk); yalnız yürüyen aksamın arka pimi Ø1,6 mm (deliği Ø1,8 mm), ön pimi Ø2,4 mm (deliği Ø2,6 mm), delik pimden 0,4 mm derindir. Yapıştırıcıyı pimlere sürün.
 - **Stand:** 170×75×12 mm düz blok, tabandan basılır; tank palet yuvalarına oturur (0,8 mm derin, 0,3 mm boşluk). Ön yüzdeki yazı 0,6 mm kabartmadır.
 - Silah istasyonunun namlusu (Ø1,25 mm) 45° beşik üstündedir, serbest ucu 1,2 mm'dir; AKKOR tüplerinin altında 45° kuşak vardır.
-- 45°'den yatık tek uçlu çıkıntı yalnız geçme pimlerindedir (gövdede 3 mm, kulede D pim 3,6 mm).
+- 45°'den yatık tek uçlu çıkıntı yalnız geçme pimlerindedir (gövdede 3 mm, kulede yamuk pim 3,6 mm).
 - Yüzey detayı: çizgi genişliği en az 0,44 mm, cıvata çapı en az 0,46 mm, girinti 0,28 mm, kabartma 0,3-0,42 mm. 0,12 mm katmanla basın, astarı ince atın.
 - Boya: koyu yeşil zemin, kahverengi ve siyah lekeler; paletler koyu metal/gri, tekerlek bandajları siyah, optikler parlak siyah.
 
 ## Montaj sırası
 
-1. **Yürüyen aksamlar (2, 3):** gövdenin yan duvarındaki 2'şer pime takın. Arka pim ince (Ø1,6 mm), ön pim kalındır (Ø2 mm); sol aksam yalnız sol tarafa oturur.
+1. **Yürüyen aksamlar (2, 3):** gövdenin yan duvarındaki 2'şer pime takın. Arka pim ince (Ø1,6 mm) ve 1,5 mm daha yukarıdadır, ön pim kalındır (Ø2,4 mm); sol aksam yalnız sol tarafa ve düz oturur.
 2. **Yan etekler (4, 5):** raftaki 2'şer pimi gövde duvarındaki deliklere sokun. Etek, yürüyen aksamın üstünden geçer ve onunla temas etmez.
 3. **Kule (6):** tabanındaki Ø4,5 mm delik gövdedeki kule pimine geçer; kule dönebilir kalsın diye yapıştırmayın.
-4. **Top (7):** namlunun arkasındaki D yuvayı (Ø2,8 mm, 4 mm derin) kalkandaki D pime (Ø2,4 mm, 3,6 mm) düz yüz altta olacak şekilde geçirin; yalnız tek yönde girer.
+4. **Top (7):** namlunun arkasındaki yuvayı kalkandaki yamuk pime (alt yüzü 2,8 mm, üstü 0,8 mm, boyu 1,4 mm, çıkıntı 3,6 mm; yuva 4 mm derin, her yanda 0,2 mm boşluk) geniş yüz altta olacak şekilde geçirin; yalnız tek yönde girer.
 
 ## Yeniden üretme
 

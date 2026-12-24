@@ -88,7 +88,7 @@ Model 7 parçadır. Hepsi destek olmadan, tablaya bastığı yüzde basılır; S
 - **Stand:** 170×75×12 mm düz blok, tabandan basılır; tank palet yuvalarına oturur (0,8 mm derin, 0,3 mm boşluk). Ön yüzdeki yazı 0,6 mm kabartmadır.
 - Silah istasyonunun namlusu (Ø1,25 mm) 45° beşik üstündedir, serbest ucu 1,2 mm'dir; AKKOR tüplerinin altında 45° kuşak vardır.
 - 45°'den yatık tek uçlu çıkıntı yalnız geçme pimlerindedir (gövdede 3 mm, kulede yamuk pim 3,6 mm).
-- Yüzey detayı: çizgi genişliği en az 0,44 mm, cıvata çapı en az 0,46 mm, girinti 0,28 mm, kabartma 0,3-0,42 mm. 0,12 mm katmanla basın, astarı ince atın.
+- Yüzey detayı: çizgi genişliği çoğunlukla 0,44 mm ve üstü (bazı kenar ve uçlar daha ince, yer yer basılmayabilir), cıvata çapı en az 0,46 mm, girinti 0,28 mm, kabartma 0,3-0,42 mm. 0,12 mm katmanla basın, astarı ince atın.
 - Boya: koyu yeşil zemin, kahverengi ve siyah lekeler; paletler koyu metal/gri, tekerlek bandajları siyah, optikler parlak siyah.
 
 ## Montaj sırası

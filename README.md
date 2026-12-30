@@ -1,5 +1,7 @@
 # ALTAY – 1:72 3D baskı maketi
 
+> **Baskı öncesi** · [Güncel parça ayarları ve 3MF dosyaları](BASKI.md). Aşağıdaki yön, destek veya kenarlık önerileri farklıysa güncel tabloyu kullanın.
+
 > **Uyarı:** Bu, kişisel ve hayran yapımı bir maket çalışmasıdır. BMC, SSB, ASELSAN, Türk Silahlı Kuvvetleri veya başka bir resmi kurumla bağlantısı yoktur, onlar tarafından onaylanmamıştır.
 > Model gerçek tankın birebir kopyası değildir. Ölçüler ve detaylar kamuya açık fotoğraf ve kaynaklardan tahminle çıkarıldı; özellikle kule tavanındaki ekipman yerleri ile AKKOR ve sis havanı sayıları kesin değildir.
 > Teknik veri ya da referans olarak kullanılmamalıdır.

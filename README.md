@@ -73,11 +73,11 @@ and renders; the print STLs are single bodies.
 
 ## Printing
 
-The model has 7 parts. All print without supports, on the face shown; the STL files are already in print orientation (bed z=0).
+The model has 7 parts. All print on the face shown, with supports on only for `1_govde` ([BASKI.md](BASKI.md)); the STL files are already in print orientation (bed z=0).
 
 | Part | File | Print orientation | Support |
 |---|---|---|---|
-| 1 | `1_govde.stl` | flat on its belly (both brackets of the rear basket also reach the bed) | none |
+| 1 | `1_govde.stl` | flat on its belly (both brackets of the rear basket also reach the bed) | on |
 | 2 | `2_yuruyen_aksam_sol.stl` | lying on its hidden inner plate (the face toward the hull) | none |
 | 3 | `3_yuruyen_aksam_sag.stl` | same, right side | none |
 | 4 | `4_yan_etek_sol.stl` | outer face of the skirt on the bed, the fender shelf rising as an upright wall | none |
@@ -198,11 +198,11 @@ ve renderlarda vardır; baskı STL'leri tek parçadır.
 
 ## Baskı
 
-Model 7 parçadır. Hepsi destek olmadan, tablaya bastığı yüzde basılır; STL dosyaları zaten baskı yönündedir (tabla z=0).
+Model 7 parçadır. Hepsi tablaya bastığı yüzde basılır, destek yalnız `1_govde` için açıktır ([BASKI.md](BASKI.md)); STL dosyaları zaten baskı yönündedir (tabla z=0).
 
 | Parça | Dosya | Baskı yönü | Destek |
 |---|---|---|---|
-| 1 | `1_govde.stl` | karnı üstünde düz (arka sepetin iki konsolu da tablaya iner) | yok |
+| 1 | `1_govde.stl` | karnı üstünde düz (arka sepetin iki konsolu da tablaya iner) | var |
 | 2 | `2_yuruyen_aksam_sol.stl` | gizli iç levhası (gövdeye bakan yüz) tablada yatık | yok |
 | 3 | `3_yuruyen_aksam_sag.stl` | aynı, sağ taraf | yok |
 | 4 | `4_yan_etek_sol.stl` | etek dış yüzü tablada, çamurluk rafı dik duvar gibi yukarı çıkar | yok |

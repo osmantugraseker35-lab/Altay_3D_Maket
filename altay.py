@@ -185,6 +185,8 @@ for y0, y1 in ((TYC - 0.26, TYC - 0.10), (TYC + 0.10, TYC + 0.26)):
 sprocket += ycyl(SPR[0], SPR[1], TYC - 0.31, TYC + 0.31, 0.16, 24) + ycyl(SPR[0], SPR[1], TYC + 0.30, TYC + 0.34, 0.10, 6)
 for a in np.linspace(0, 2 * np.pi, 6, endpoint=False) + 0.26:
     sprocket -= ycyl(SPR[0] + 0.22 * np.cos(a), SPR[1] + 0.22 * np.sin(a), TYC - 0.28, TYC + 0.28, 0.045, 12)
+# iki disk arasi 45 derece konik (deliklerden sonra, ada kalmasin): dis disk baskida havada kalmaz
+sprocket += cyl([SPR[0], TYC - 0.02, SPR[1]], [SPR[0], TYC + 0.105, SPR[1]], 0.16, SPR[2] - 0.04)
 # avare teker
 idler = ycyl(IDL[0], IDL[1], TYC - 0.25, TYC + 0.25, IDL[2] + 0.004) - ycyl(IDL[0], IDL[1], TYC + 0.21, TYC + 0.26, IDL[2] - 0.06)
 idler += ycyl(IDL[0], IDL[1], TYC - 0.31, TYC + 0.31, 0.10, 24)
@@ -675,6 +677,7 @@ for sy in (1, -1):
 # SARP uzaktan komutali silah istasyonu (kule ortasi, yuksek boyunlu)
 RX, RY, RZ = 2.85, 0.05, TZ1
 parts.append(cyl([RX, RY, RZ - 0.14], [RX, RY, RZ + 0.07], 0.31, 0.31, 32))
+parts.append(cyl([RX, RY, RZ - 0.33], [RX, RY, RZ - 0.13], 0.12, 0.31, 32))     # yuvarlak tablanin alti 45 derece
 parts.append(cyl([RX, RY, RZ - 0.02], [RX, RY, RZ + 0.55], 0.22, 0.19, 32))
 parts.append(hull(cyl([RX, RY, RZ + 0.34], [RX, RY, RZ + 0.36], 0.19, 0.19, 32),
                   box([RX - 0.30, RY - 0.26, RZ + 0.50], [RX + 0.30, RY + 0.26, RZ + 0.56])))
